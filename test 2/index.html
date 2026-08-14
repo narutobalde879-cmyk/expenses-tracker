@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Personal Expense Tracker</h1>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="dashboard" aria-label="Dashboard">
+      <div class="stat-card">
+        <h2>Balance</h2>
+        <p id="balance" class="stat-value">$0.00</p>
+      </div>
+      <div class="stat-card">
+        <h2>Income</h2>
+        <p id="income" class="stat-value">$0.00</p>
+      </div>
+      <div class="stat-card">
+        <h2>Expenses</h2>
+        <p id="expenses" class="stat-value">$0.00</p>
+      </div>
+    </section>
+
+    <!-- ============ ADD TRANSACTION ============ -->
+    <section class="add-section" aria-label="Add transaction">
+      <h2 id="add-section-title">Add Transaction</h2>
+      <form id="transaction-form">
+        <div class="form-group">
+          <label for="tx-name">Name</label>
+          <input type="text" id="tx-name" placeholder="e.g. Groceries at Walmart" required>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-amount">Amount</label>
+          <input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-type">Type</label>
+          <select id="tx-type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-category">Category</label>
+          <select id="tx-category">
+            <option value="groceries">Groceries</option>
+            <option value="rent">Rent</option>
+            <option value="utilities">Utilities</option>
+            <option value="transport">Transport</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="health">Health</option>
+            <option value="dining">Dining</option>
+            <option value="shopping">Shopping</option>
+            <option value="salary">Salary</option>
+            <option value="freelance">Freelance</option>
+            <option value="investments">Investments</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-date">Date</label>
+          <input type="date" id="tx-date" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-add" id="submit-btn">Add Transaction</button>
+          <button type="button" class="btn-cancel hidden" id="cancel-edit">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ TRANSACTIONS ============ -->
+    <section class="transactions-section" aria-label="Transactions">
+      <h2>Transactions</h2>
+
+      <div class="filters">
+        <select id="filter-type" aria-label="Filter by type">
+          <option value="all">All Types</option>
+          <option value="income">Income Only</option>
+          <option value="expense">Expenses Only</option>
+        </select>
+
+        <select id="filter-category" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <ul id="transaction-list" class="transaction-list"></ul>
+
+      <p id="empty-message" class="empty-message">
+        No transactions yet. Add your first one above!
+      </p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
